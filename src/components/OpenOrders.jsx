@@ -1,7 +1,7 @@
 export default function OpenOrders({ orders = [], onCancel }) {
   return (
     <div style={{ marginTop: 16 }}>
-      <h3>Open Orders</h3>
+      <h3>Open the Orders </h3>
       {orders.length === 0 ? (
         <div style={{ color: "var(--muted)" }}>No active orders</div>
       ) : (
