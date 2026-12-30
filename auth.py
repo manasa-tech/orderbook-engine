@@ -12,7 +12,7 @@ def hash_password(password: str, salt: str | None = None) -> str:
     return f"{salt}${digest}"
 
 def verify_password(password: str, stored: str) -> bool:
-    salt, digest = stored.split("$", 1)
+    salt, _ = stored.split("$", 1)
     return hashlib.compare_digest(hash_password(password, salt), stored)
 
 def create_token(email: str) -> str:

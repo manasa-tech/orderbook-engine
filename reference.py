@@ -22,7 +22,6 @@ class ReferenceEngine:
         self.seq += 1
         order = Order(order_id, side, order_type, price, qty, self.seq)
         trades = []
-
         if side == "BUY":
             self.asks.sort(key=lambda o: (o.price, o.seq))
             while order.qty > 0 and self.asks:
@@ -53,5 +52,4 @@ class ReferenceEngine:
                     self.bids.pop(0)
             if order_type == "LIMIT" and order.qty > 0:
                 self.asks.append(order)
-
         return trades

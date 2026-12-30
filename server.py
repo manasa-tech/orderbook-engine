@@ -3,7 +3,7 @@ import random
 from dataclasses import asdict
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 
 from auth import create_token, hash_password, verify_password
 from engine import MatchingEngine
@@ -24,7 +24,7 @@ order_counter = 0
 
 
 class AuthRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 

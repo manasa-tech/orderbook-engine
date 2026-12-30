@@ -9,7 +9,6 @@ def run_fuzz_test(sequences=100, ops_per_seq=200):
         fast = MatchingEngine()
         ref = ReferenceEngine()
         active_ids = []
-
         for i in range(1, ops_per_seq + 1):
             action = rng.choices(["LIMIT", "MARKET", "CANCEL"], weights=[0.6, 0.25, 0.15])[0]
             if action == "CANCEL" and active_ids:
@@ -25,7 +24,6 @@ def run_fuzz_test(sequences=100, ops_per_seq=200):
                 assert t_fast == t_ref, f"Trade mismatch at seq {s} op {i}"
                 if otype == "LIMIT":
                     active_ids.append(i)
-
     print(f"PASSED: {sequences} sequences x {ops_per_seq} ops matched identically.")
 
 
