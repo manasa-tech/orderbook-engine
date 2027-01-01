@@ -2,7 +2,6 @@ import asyncio
 import asyncpg
 from engine import Trade
 
-
 class BatchedTradeWriter:
     def __init__(self, dsn: str, batch_size: int = 500, flush_interval: float = 0.25):
         self.dsn = dsn
