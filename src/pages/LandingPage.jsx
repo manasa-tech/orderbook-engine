@@ -7,6 +7,8 @@ const ASKS = [
   { price: "98,426.50", qty: "0.210", total: "8,426.50", depth: "28%" },
 ];
 
+
+
 const BIDS = [
   { price: "98,424.50", qty: "0.420", total: "8,424.50", depth: "60%" },
   { price: "98,423.00", qty: "1.150", total: "2,423.00", depth: "90%" },
